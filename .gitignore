@@ -1,0 +1,15 @@
+# Dependencies are installed, never committed.
+/vendor/
+/node_modules/
+
+# Build output
+/build/
+*.zip
+
+# Local tools / OS / editors
+.phpunit.cache/
+.phpunit.result.cache
+.wp-env.override.json
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,18 @@
+{
+	"name": "nestscore",
+	"version": "1.0.0",
+	"private": true,
+	"description": "JS tooling for NestScore: local WordPress (wp-env) and linting. The plugin itself needs no build step.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:cli": "wp-env run cli wp",
+		"lint:js": "wp-scripts lint-js blocks assets/js",
+		"lint:css": "wp-scripts lint-style \"blocks/**/*.css\" \"assets/css/*.css\""
+	},
+	"devDependencies": {
+		"@wordpress/env": "^10.0.0",
+		"@wordpress/scripts": "^30.0.0"
+	}
+}
