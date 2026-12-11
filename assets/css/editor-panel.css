@@ -1,0 +1,32 @@
+/* Editor sidebar panels. */
+
+.nestscore-panel .components-base-control {
+	margin-bottom: 12px;
+}
+
+.nestscore-panel__row {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+}
+
+.nestscore-panel__button {
+	justify-content: center;
+	width: 100%;
+	margin-bottom: 8px;
+}
+
+.nestscore-panel__button .components-spinner {
+	margin: 0 6px 0 0;
+}
+
+.nestscore-panel__coords,
+.nestscore-panel__hint {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: #757575;
+}
+
+.nestscore-panel .components-notice {
+	margin: 0 0 12px;
+}

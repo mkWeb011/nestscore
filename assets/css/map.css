@@ -1,0 +1,212 @@
+/* NestScore Map. Layers: tiles < shapes (SVG) < markers < popup < controls. */
+.nsm {
+	position: relative;
+	overflow: hidden;
+	touch-action: none;
+	cursor: grab;
+	user-select: none;
+	background: #e8eef3;
+	border-radius: 12px;
+	outline: none;
+}
+
+.nsm:focus-visible {
+	box-shadow: 0 0 0 3px #2563eb;
+}
+
+.nsm.is-dragging {
+	cursor: grabbing;
+}
+
+.nsm-tiles,
+.nsm-markers,
+.nsm-shapes {
+	position: absolute;
+	inset: 0;
+}
+
+.nsm-shapes {
+	pointer-events: none;
+}
+
+.nsm-tile {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 256px;
+	max-width: none;
+	height: 256px;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.nsm-tile.is-loaded {
+	opacity: 1;
+}
+
+.nsm-marker {
+	--nsm-color: #1d4ed8;
+	--nsm-size: 28px;
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: var(--nsm-size);
+	height: var(--nsm-size);
+	padding: 0;
+	/* The pin's tip sits exactly on the coordinate. */
+	margin: calc(var(--nsm-size) * -1.2) 0 0 calc(var(--nsm-size) / -2);
+	font: 700 12px/1 system-ui, sans-serif;
+	color: #ffffff;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+/*
+ * The teardrop is a pseudo-element: rotating the button itself would also
+ * rotate its translate() position (individual transforms apply before transform).
+ */
+.nsm-marker::before {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: var(--nsm-color);
+	border: 2px solid #ffffff;
+	border-radius: 50% 50% 50% 0;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 35%);
+	rotate: -45deg;
+}
+
+.nsm-marker__symbol {
+	position: relative;
+}
+
+.nsm-marker--place {
+	--nsm-size: 20px;
+	margin: -10px 0 0 -10px;
+	font-size: 10px;
+}
+
+.nsm-marker--place::before {
+	border-width: 1.5px;
+	border-radius: 50%;
+	rotate: none;
+}
+
+.nsm-marker--home {
+	--nsm-size: 36px;
+	z-index: 2;
+	font-size: 16px;
+}
+
+.nsm-marker:focus-visible {
+	outline: 3px solid #111827;
+	outline-offset: 2px;
+}
+
+.nsm-popup {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 5;
+	min-width: 160px;
+	max-width: 260px;
+	padding: 12px 30px 12px 14px;
+	margin: -40px 0 0;
+	font-size: 14px;
+	line-height: 1.4;
+	color: #1f2933;
+	cursor: auto;
+	background: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 6px 24px rgb(0 0 0 / 25%);
+	translate: -50% -100%;
+}
+
+.nsm-popup[hidden] {
+	display: none;
+}
+
+.nsm-popup__close {
+	position: absolute;
+	top: 4px;
+	right: 6px;
+	padding: 2px 6px;
+	font-size: 18px;
+	line-height: 1;
+	color: #616e7c;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.nsm-controls {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 6;
+	display: grid;
+	overflow: hidden;
+	background: #ffffff;
+	border-radius: 8px;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+}
+
+.nsm-button {
+	width: 34px;
+	height: 34px;
+	font-size: 20px;
+	line-height: 1;
+	color: #1f2933;
+	cursor: pointer;
+	background: #ffffff;
+	border: 0;
+}
+
+.nsm-button + .nsm-button {
+	border-top: 1px solid #e4e7eb;
+}
+
+.nsm-button:hover,
+.nsm-button:focus-visible {
+	background: #f0f4f8;
+}
+
+.nsm-attribution {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	z-index: 6;
+	padding: 2px 6px;
+	font-size: 11px;
+	color: #3e4c59;
+	background: rgb(255 255 255 / 85%);
+	border-top-left-radius: 6px;
+}
+
+.nsm-hint {
+	position: absolute;
+	inset: 0;
+	z-index: 7;
+	display: grid;
+	place-items: center;
+	font-size: 15px;
+	color: #ffffff;
+	pointer-events: none;
+	background: rgb(15 23 42 / 45%);
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.nsm.show-hint .nsm-hint {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nsm-tile,
+	.nsm-hint {
+		transition: none;
+	}
+}
