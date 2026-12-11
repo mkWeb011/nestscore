@@ -1,0 +1,34 @@
+# git tag v1.0.0 && git push --tags  ->  builds nestscore.zip and publishes a GitHub Release.
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write # Needed to create the release.
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+
+      # Production autoloader only: no PHPUnit/PHPStan inside the ZIP.
+      - run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Build ZIP (respects .distignore)
+        run: |
+          mkdir -p build/nestscore
+          rsync -a --exclude-from=.distignore ./ build/nestscore/
+          cd build && zip -rq nestscore.zip nestscore
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: build/nestscore.zip
+          generate_release_notes: true
