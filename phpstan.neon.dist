@@ -1,0 +1,15 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        - nestscore.php
+    scanDirectories:
+        - templates
+    ignoreErrors:
+        # WP-CLI and the WP 7.0 AI Client are not part of the WordPress stubs yet.
+        - '#(Class|Function) WP_CLI.* not found#'
+        - '#Function wp_ai_client_prompt not found#'
+        - '#Function wp_register_ability(_category)? not found#'
