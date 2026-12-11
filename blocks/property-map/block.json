@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "nestscore/property-map",
+	"version": "1.0.0",
+	"title": "Property map",
+	"category": "nestscore",
+	"icon": "location",
+	"description": "Map of the current listing with schools, transport, shops and parks around it, or of all listings.",
+	"keywords": [ "map", "nearby", "openstreetmap" ],
+	"textdomain": "nestscore",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"enum": [ "current", "all" ],
+			"default": "current"
+		},
+		"height": {
+			"type": "integer",
+			"default": 380
+		},
+		"showNearby": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}

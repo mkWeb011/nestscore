@@ -1,0 +1,55 @@
+/* Property map block: the canvas itself is styled by assets/css/map.css. */
+.nestscore-map {
+	margin-block: 1.5em;
+}
+
+.nestscore-map__canvas {
+	width: 100%;
+}
+
+.nestscore-map__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0;
+	margin: 10px 0 0;
+	list-style: none;
+}
+
+.nestscore-map__legend button {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 4px 10px 4px 4px;
+	font: inherit;
+	font-size: 0.82rem;
+	color: #1f2933;
+	cursor: pointer;
+	background: #ffffff;
+	border: 1px solid #cbd2d9;
+	border-radius: 999px;
+}
+
+.nestscore-map__legend button[aria-pressed="false"] {
+	color: #9aa5b1;
+	text-decoration: line-through;
+}
+
+.nestscore-map__legend button[aria-pressed="false"] .nestscore-map__dot {
+	opacity: 0.35;
+}
+
+.nestscore-map__dot {
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	font-size: 10px;
+	font-weight: 700;
+	color: #ffffff;
+	border-radius: 50%;
+}
+
+.nestscore-map__popup-title {
+	font-weight: 600;
+}

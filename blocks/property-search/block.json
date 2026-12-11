@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "nestscore/property-search",
+	"version": "1.0.0",
+	"title": "Property search",
+	"category": "nestscore",
+	"icon": "search",
+	"description": "Filter form and listing cards. Works without JavaScript; with JavaScript results update without reloading.",
+	"keywords": [ "real estate", "nekretnine", "listings", "search" ],
+	"textdomain": "nestscore",
+	"attributes": {
+		"perPage": {
+			"type": "integer",
+			"default": 9
+		},
+		"defaultPurpose": {
+			"type": "string",
+			"enum": [ "", "sale", "rent" ],
+			"default": ""
+		},
+		"showFilters": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}

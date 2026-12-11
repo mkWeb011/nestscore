@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "nestscore/location-score",
+	"version": "1.0.0",
+	"title": "Location score",
+	"category": "nestscore",
+	"icon": "location-alt",
+	"description": "0–100 score of the listing's surroundings: the nearest school, transport, shops, doctors, parks and more, with walking times.",
+	"keywords": [ "walk score", "neighborhood", "schools", "nearby" ],
+	"textdomain": "nestscore",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showDetails": {
+			"type": "boolean",
+			"default": true
+		},
+		"allowProfileSwitch": {
+			"type": "boolean",
+			"default": true
+		},
+		"profile": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}
